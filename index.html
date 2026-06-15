@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math 96 – Make It 96!</title>
+    <meta name="description"
+        content="A daily math puzzle game. Use arithmetic to make the given numbers equal 96. A Wordle-style math challenge." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="icon-btn" id="helpBtn" title="How to Play" aria-label="Help">?</button>
+        <div class="logo">
+            <span class="logo-math">MATH</span>
+            <span class="logo-96">96</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+            <button class="icon-btn" id="resetBtn" title="Reset today's puzzle" aria-label="Reset">🔄</button>
+            <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics">📊</button>
+        </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="main">
+
+        <!-- Day / Puzzle info -->
+        <div class="puzzle-meta">
+            <span id="dayLabel">Puzzle #1</span>
+            <span class="dot">·</span>
+            <span id="dateLabel"></span>
+        </div>
+
+        <!-- Number tiles -->
+        <div class="numbers-section">
+            <p class="section-label">Your Numbers</p>
+            <div class="number-tiles" id="numberTiles"></div>
+        </div>
+
+        <!-- Target -->
+        <div class="target-display">
+            <span class="target-label">TARGET</span>
+            <span class="target-value">96</span>
+        </div>
+
+        <!-- Guess history -->
+        <div class="guess-history" id="guessHistory"></div>
+
+        <!-- Input area -->
+        <div class="input-section" id="inputSection">
+            <div class="expr-display" id="exprDisplay">
+                <span class="expr-placeholder" id="exprPlaceholder">Click numbers &amp; operators…</span>
+                <span class="expr-text" id="exprText"></span>
+                <span class="cursor-blink">|</span>
+            </div>
+
+            <!-- Operator pad -->
+            <div class="op-pad">
+                <button class="op-btn" data-op="+">+</button>
+                <button class="op-btn" data-op="-">−</button>
+                <button class="op-btn" data-op="*">×</button>
+                <button class="op-btn" data-op="/">&divide;</button>
+                <button class="op-btn paren-btn" data-op="(">(</button>
+                <button class="op-btn paren-btn" data-op=")">)</button>
+            </div>
+
+            <!-- Number pad (mirrors the tiles) -->
+            <div class="num-pad" id="numPad"></div>
+
+            <!-- Action buttons -->
+            <div class="action-row">
+                <button class="action-btn clear-btn" id="clearBtn">Clear</button>
+                <button class="action-btn del-btn" id="delBtn">⌫ Delete</button>
+                <button class="action-btn submit-btn" id="submitBtn">Submit</button>
+            </div>
+
+            <!-- Feedback message -->
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <!-- Game over banner (hidden until game ends) -->
+        <div class="gameover-banner hidden" id="gameoverBanner">
+            <div class="banner-icon" id="bannerIcon">🎉</div>
+            <div class="banner-title" id="bannerTitle">You got it!</div>
+            <div class="banner-sub" id="bannerSub"></div>
+            <div class="banner-solution" id="bannerSolution"></div>
+            <button class="share-btn" id="shareBtn">Share Result 🔗</button>
+        </div>
+
+    </main>
+
+    <!-- How To Play Modal -->
+    <div class="modal-overlay hidden" id="helpModal">
+        <div class="modal">
+            <button class="modal-close" id="closeHelp">✕</button>
+            <h2 class="modal-title">How to Play</h2>
+            <div class="modal-body">
+                <p>Use the <strong>given numbers</strong> and any combination of <strong>+ − × ÷</strong> (and
+                    parentheses) to make an expression that equals <span class="highlight">96</span>.</p>
+                <ul>
+                    <li>You must use <strong>every number at least once</strong>, but you may use it more than once
+                        (same number may appear as a tile multiple times).</li>
+                    <li>You have <strong>6 attempts</strong> per puzzle.</li>
+                    <li>A new puzzle drops every day!</li>
+                </ul>
+                <div class="example-row">
+                    <div class="example-tile green">96</div>
+                    <p>Expression equals 96 — correct! 🎉</p>
+                </div>
+                <div class="example-row">
+                    <div class="example-tile yellow">close</div>
+                    <p>Within 20 of 96 — getting warm!</p>
+                </div>
+                <div class="example-row">
+                    <div class="example-tile red">wrong</div>
+                    <p>Doesn't use all numbers or not close.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="modal-overlay hidden" id="statsModal">
+        <div class="modal">
+            <button class="modal-close" id="closeStats">✕</button>
+            <h2 class="modal-title">Statistics</h2>
+            <div class="modal-body" id="statsBody"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
